@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To Janvi ❤️</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap");
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+      background: #0d0e12;
+      color: #fff;
+      transition: background 2s ease;
+    }
+
+    /* ==== LETTER INTRO ==== */
+    #intro {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #8b1e3f, #1c1b29, #691c32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: left;
+      padding: 40px;
+      transition: opacity 2s ease;
+      z-index: 5;
+    }
+
+    .letter-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      padding: 40px 50px;
+      max-width: 700px;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInOut 10s ease forwards;
+    }
+
+    @keyframes fadeInOut {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      15% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+    }
+
+    .title {
+      font-family: "Great Vibes", cursive;
+      font-size: 2.4em;
+      color: #ffd4e2;
+      margin-bottom: 15px;
+    }
+
+    .content {
+      font-size: 1.05em;
+      line-height: 1.8;
+      color: #f0f0f0;
+    }
+
+    .signature {
+      font-family: "Great Vibes", cursive;
+      font-size: 1.8em;
+      color: #ffdbe9;
+      text-align: right;
+      margin-top: 20px;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      font-size: 1em;
+      opacity: 0.8;
+      animation: fall linear infinite;
+      z-index: 6;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0.4;
+      }
+    }
+
+    /* ==== MAIN SECTION ==== */
+    .main {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 2.5s ease, visibility 2.5s ease;
+      background: #0d0e12;
+      flex-direction: column;
+    }
+
+    .main.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      max-width: 600px;
+      z-index: 3;
+    }
+
+    img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #ffb6c1;
+      box-shadow: 0 0 25px rgba(255, 182, 193, 0.4);
+    }
+
+    h1 {
+      margin-top: 20px;
+      color: #ffdee9;
+      font-family: "Great Vibes", cursive;
+      font-size: 2.8em;
+    }
+
+    p {
+      font-size: 1em;
+      color: #ccc;
+      margin-top: 10px;
+      line-height: 1.7;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 20px;
+      text-align: center;
+      width: 100%;
+      font-size: 0.9em;
+      color: #888;
+    }
+
+    /* Music button */
+    #music-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 30px;
+      backdrop-filter: blur(8px);
+      font-size: 0.9em;
+      cursor: pointer;
+      z-index: 10;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    #music-toggle:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.08);
+    }
+
+    /* Heart animation */
+    .heart {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      transform: rotate(-45deg);
+      background: #ff4d6d;
+      animation: floatUp 3.5s ease-in-out forwards;
+      z-index: 1;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ff4d6d;
+    }
+
+    .heart::before {
+      top: -12px;
+      left: 0;
+    }
+
+    .heart::after {
+      top: 0;
+      left: 12px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1) rotate(-45deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-150px) scale(1.4) rotate(-45deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Letter / Intro Section ===== -->
+  <section id="intro">
+    <div class="letter-box">
+      <div class="title">To Janvi,</div>
+      <div class="content">
+        Janvi, I just want to take a moment to truly appreciate you.<br /><br />
+        Thank you for always supporting me — for believing in me even when I doubt myself,
+        and for bringing warmth and light into my life.<br /><br />
+        Having someone like you by my side means more than words can say.<br />
+        This Christmas, I wish that all your dreams come true
+        and your heart finds everything it’s been wishing for.
+      </div>
+      <div class="signature">— Dhairya ❤️</div>
+    </div>
+  </section>
+
+  <!-- ===== Main About Me Section ===== -->
+  <section class="main" id="main">
+    <div class="card">
+      <img src="janvi.jpg" alt="Janvi" />
+      <h1>Janvi</h1>
+      <p>
+        A kind soul, a bright mind, and a smile that brings calm even on the toughest days.<br />
+        She’s driven, creative, and someone whose presence makes every space feel lighter.<br /><br />
+        You may act rude with others, but to me you’ll always be my treasure.<br /><br />
+        Forever grateful for the positivity and warmth you bring into my life.
+      </p>
+    </div>
+    <footer>© Crafted with ❤️ by Dhairya</footer>
+  </section>
+
+  <!-- Background Music -->
+  <audio id="bg-music" loop autoplay muted>
+    <source src="quarto.mp3" type="audio/mpeg" />
+  </audio>
+  <button id="music-toggle">🔊 Play Music</button>
+
+  <script>
+    // Snowflakes
+    const snowCount = 60;
+    for (let i = 0; i < snowCount; i++) {
+      const snow = document.createElement("div");
+      snow.className = "snowflake";
+      snow.textContent = "❄";
+      snow.style.left = Math.random() * 100 + "vw";
+      snow.style.fontSize = Math.random() * 14 + 8 + "px";
+      snow.style.animationDuration = Math.random() * 5 + 5 + "s";
+      snow.style.animationDelay = Math.random() * 5 + "s";
+      document.body.appendChild(snow);
+    }
+
+    // Fade intro after 10s, show main section
+    setTimeout(() => {
+      document.getElementById("intro").style.opacity = "0";
+      setTimeout(() => {
+        document.getElementById("intro").style.display = "none";
+        document.getElementById("main").classList.add("active");
+      }, 2000);
+    }, 10000);
+
+    // Music autoplay fix
+    const music = document.getElementById("bg-music");
+    const toggleBtn = document.getElementById("music-toggle");
+    let isPlaying = false;
+
+    function enableAudio() {
+      if (!isPlaying) {
+        music.muted = false;
+        music.play().catch(() => {});
+        toggleBtn.textContent = "🔊 Mute";
+        isPlaying = true;
+        document.removeEventListener("click", enableAudio);
+      }
+    }
+
+    document.addEventListener("click", enableAudio);
+
+    toggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (music.muted || !isPlaying) {
+        music.muted = false;
+        music.play();
+        toggleBtn.textContent = "🔊 Mute";
+        isPlaying = true;
+      } else {
+        music.muted = true;
+        toggleBtn.textContent = "🔇 Unmute";
+      }
+    });
+
+    // Heart popup animation every 2s after main active
+    function spawnHeart() {
+      const main = document.getElementById("main");
+      if (!main.classList.contains("active")) return;
+
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 90 + "vw";
+      heart.style.top = Math.random() * 80 + 10 + "vh";
+      heart.style.transform = `rotate(-45deg) scale(${0.8 + Math.random() * 0.6})`;
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 3500);
+    }
+    setInterval(spawnHeart, 2000);
+  </script>
+</body>
+</html>
+
